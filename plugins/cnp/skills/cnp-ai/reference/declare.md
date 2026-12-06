@@ -48,7 +48,11 @@ Or an app of type `mcp`, which kmcp runs from the image values (`image`,
 `mcp.port`.
 
 Agents reach it through the gateway on `/mcp/<project>`, tools named
-`<app>__<tool>`. Only the gateway can call it: check the caller's token
+`<app>__<tool>`. The gateway does not add the prefix (`prefixMode: Never`):
+the server itself must publish `<app>__<tool>` in `tools/list` and accept it
+in `tools/call`. A tool published bare is filtered out by the agent's rights,
+and the agent runs with no tools and no error. `mcp.tools` in the values may
+list either form. Only the gateway can call it: check the caller's token
 anyway (realm `3istor`, claim `project`, and `azp` for a write tool).
 
 ## Agent
